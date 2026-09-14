@@ -110,3 +110,13 @@ test("send with empty text is bad_args", async () => {
   const { json } = await run(SCRIPT, ["--id", "claude:1", "--text", "  "], { CONDUCTOR_HOME: makeHome() });
   assert.equal(json.error, "bad_args");
 });
+
+test("a sandbox permission error on the socket is refused with a hint, not not_live", async () => {
+  const { socketErrorResult } = await import("../skills/conductor/scripts/send.mjs");
+  const denied = socketErrorResult({ code: "EPERM" }, "/tmp/x.sock");
+  assert.equal(denied.error, "refused");
+  assert.match(denied.hint, /sandbox/);
+  assert.match(denied.hint, /danger-full-access/);
+  const gone = socketErrorResult({ code: "ENOENT" }, "/tmp/x.sock");
+  assert.equal(gone.error, "not_live");
+});

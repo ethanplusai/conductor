@@ -119,6 +119,22 @@ Messages arrive in the target session as a peer message. Claude Code shows them
 as coming from another session and does not let a peer grant permissions the
 target does not already have.
 
+## Conducting from Codex
+
+Codex reads the same skills from `~/.agents/skills`, and `sessions`, `read`,
+`projects` and the digest all work in its default sandbox. `send` to a Claude
+session has to connect to a unix socket, which Codex's default and
+`workspace-write` sandboxes block. Conductor reports that as `refused` with a
+hint rather than claiming the target is dead. Two ways through:
+
+- In the Codex TUI, approve the command when Codex offers to run it outside the
+  sandbox.
+- Or start Codex with `codex -s danger-full-access` for a session you intend to
+  use as the conductor.
+
+Verified with `codex exec -s danger-full-access`: the message lands in the Claude
+session and the reply comes back.
+
 ## Requirements
 
 - Node 20 or newer (you have it if you run either agent).

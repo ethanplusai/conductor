@@ -73,8 +73,18 @@ tell the user to stop it from the Codex UI.
 
 `not_found` (no such session or transcript), `not_live` (session exited or
 unreachable), `agent_missing` (claude or codex is not on PATH), `refused` (you
-asked to message or stop yourself, or to start in / or $HOME), `format_drift`
-(the agent changed a format this skill depends on; report it), `bad_args`.
+asked to message or stop yourself, to start in / or $HOME, or your sandbox
+blocked the socket write), `format_drift` (the agent changed a format this skill
+depends on; report it), `bad_args`.
+
+## If you are running inside Codex
+
+Reading works in every sandbox. `send` to a Claude session needs to connect to a
+unix socket, which Codex's default and workspace-write sandboxes block; the verb
+then returns `refused` with a hint that says so. When that happens, tell the user
+and run the same command outside the sandbox if Codex offers to (approve the
+escalation), or ask them to start Codex with `-s danger-full-access`. Do not
+report the target session as dead.
 
 ## Typical flows
 

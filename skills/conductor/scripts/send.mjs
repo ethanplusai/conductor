@@ -24,6 +24,20 @@ function writeSocket(sockPath, payload) {
   });
 }
 
+// A permission error on the socket is not the target's fault: the caller is
+// running inside a sandbox (Codex's default and workspace-write sandboxes block
+// unix socket connects). Say so, instead of reporting the target as dead.
+export function socketErrorResult(err, sock) {
+  const code = err.code || err.message;
+  if (code === "EPERM" || code === "EACCES") {
+    return {
+      ok: false, error: "refused",
+      hint: `the sandbox blocked the socket write to ${sock} (${code}); from Codex, approve running this command outside the sandbox or start codex with -s danger-full-access`,
+    };
+  }
+  return { ok: false, error: "not_live", hint: `socket ${sock}: ${code}` };
+}
+
 export async function sendMessage(id, text) {
   const parsed = parseId(id);
   if (!parsed) return { ok: false, error: "bad_args", hint: "id must look like claude:<pid> or codex:<uuid>" };
@@ -35,7 +49,7 @@ export async function sendMessage(id, text) {
     if (!s) return { ok: false, error: "not_live", hint: `no live claude session with pid ${parsed.pid}; run sessions` };
     if (!s.socket) return { ok: false, error: "not_live", hint: `session ${id} has no messaging socket (claude too old?)` };
     const err = await writeSocket(s.socket, socketPayload(text));
-    if (err) return { ok: false, error: "not_live", hint: `socket ${s.socket}: ${err.code || err.message}` };
+    if (err) return socketErrorResult(err, s.socket);
     return { ok: true, id, via: "socket", delivered: true, ack: "socket-accepted" };
   }
   if (isSelf(parsed)) return { ok: false, error: "refused", hint: "that is you" };
