@@ -12,9 +12,13 @@ npx skills add ethanplusai/conductor -a claude-code -a codex -y
 Then, in any session:
 
 ```
-/conductor
+/conductor          (Claude Code)
+$conductor          (Codex)
 > what is everyone doing?
 ```
+
+Sessions that were already open when you installed will not see the skill until
+they are restarted.
 
 ## What it looks like
 
