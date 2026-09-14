@@ -1,0 +1,7 @@
+{"type":"last-prompt","prompt":"ignored"}
+{"type":"user","uuid":"u1","timestamp":"2026-09-13T20:00:00.000Z","message":{"role":"user","content":"Run the tests please"}}
+{"type":"assistant","uuid":"a1","timestamp":"2026-09-13T20:00:05.000Z","message":{"role":"assistant","content":[{"type":"text","text":"Running them now."},{"type":"tool_use","name":"Bash","input":{"command":"npm test"}}]}}
+{"type":"user","uuid":"u2","timestamp":"2026-09-13T20:00:09.000Z","message":{"role":"user","content":[{"type":"tool_result","tool_use_id":"t1","content":"42 passing"}]}}
+{"type":"user","uuid":"u3","timestamp":"2026-09-13T20:00:10.000Z","message":{"role":"user","content":"<system-reminder>\nignored</system-reminder>"}}
+{"type":"assistant","uuid":"a2","timestamp":"2026-09-13T20:00:12.000Z","message":{"role":"assistant","content":[{"type":"tool_use","name":"Read","input":{}},{"type":"tool_use","name":"Edit","input":{}}]}}
+{"type":"assistant","uuid":"a3","timestamp":"2026-09-13T20:00:20.000Z","message":{"role":"assistant","content":[{"type":"text","text":"All 42 tests pass. Should I commit?"}]}}

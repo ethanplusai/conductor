@@ -1,0 +1,10 @@
+node_modules/
+.DS_Store
+
+# local-only working files
+.superpowers/
+.agents/
+.claude/worktrees/
+
+# generated locally by the desktop client, not part of the project
+/AGENTS.md

@@ -1,0 +1,27 @@
+{
+  "name": "conductor",
+  "version": "0.1.0",
+  "description": "Skills that let one coding-agent session see, read, steer and start the others",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test tests/",
+    "smoke": "node scripts/smoke.mjs"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ethanplusai/conductor.git"
+  },
+  "homepage": "https://github.com/ethanplusai/conductor#readme",
+  "keywords": [
+    "claude-code",
+    "codex",
+    "skills",
+    "agents",
+    "orchestration"
+  ]
+}
