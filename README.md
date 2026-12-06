@@ -1,6 +1,6 @@
 # conductor
 
-> **This has moved to [ethanplusai/skills](https://github.com/ethanplusai/skills/tree/main/plugins/conductor),** where I keep all my skills. Install the conductor skills from there, and open issues and pull requests there too. This repo stays up so existing links keep working, but it won't get updates.
+> **This has moved to [ethanplusai/skills](https://github.com/ethanplusai/skills/tree/main/conductor),** where I keep all my skills. Install the conductor skills from there, and open issues and pull requests there too. This repo stays up so existing links keep working, but it won't get updates.
 
 One coding-agent session that can see, read, steer, start and stop all the others.
 
